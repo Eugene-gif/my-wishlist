@@ -6,15 +6,14 @@ const { user } = useUserSession()
 const UIname = computed(() => user.value?.name || 'Неизвестный')
 
 const toast = useToast()
-const { data: wishlists, status, refresh } = await useFetch('/api/wishlists')
+const { data: wishlists, status } = await useFetch('/api/wishlists')
 
 const state = reactive({ title: '' })
 
 const create = async () => {
   try {
-    await $fetch('/api/wishlists', { method: 'POST', body: state })
-    state.title = ''
-    await refresh()
+    const wishlist = await $fetch('/api/wishlists', { method: 'POST', body: state })
+    await navigateTo(`/lists/${wishlist.id}`)
   }
   catch (error) {
     const message = (error as { data?: { message?: string } }).data?.message
@@ -68,14 +67,7 @@ const create = async () => {
       class="mt-8"
       icon="i-lucide-triangle-alert"
       title="Не удалось загрузить вишлисты"
-    >
-      <template #actions>
-        <UButton
-          label="Повторить"
-          @click="refresh()"
-        />
-      </template>
-    </UEmpty>
+    />
     <UEmpty
       v-else-if="!wishlists?.length"
       class="mt-8"
@@ -91,7 +83,9 @@ const create = async () => {
         v-for="wishlist in wishlists"
         :key="wishlist.id"
       >
-        <UCard>{{ wishlist.title }}</UCard>
+        <NuxtLink :to="`/lists/${wishlist.id}`">
+          <UCard class="transition hover:bg-elevated">{{ wishlist.title }}</UCard>
+        </NuxtLink>
       </li>
     </ul>
   </UContainer>
