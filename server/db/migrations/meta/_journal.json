@@ -15,6 +15,13 @@
       "when": 1795429056058,
       "tag": "0001_solid_zaladane",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796122728931,
+      "tag": "0002_useful_union_jack",
+      "breakpoints": true
     }
   ]
 }
